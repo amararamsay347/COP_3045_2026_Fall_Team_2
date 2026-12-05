@@ -62,9 +62,9 @@ class TransactionEDA:
     @staticmethod
     def _entity_type(entity_name: object) -> str:
         """Strip the numbered entity suffix without changing the entity type."""
-        if pd.isna(entity_name):
+        if not isinstance(entity_name, str):
             return "Unknown"
-        value = str(entity_name).strip()
+        value = entity_name.strip()
         return re.split(r"\s*#\s*\d+$", value, maxsplit=1)[0].strip() or "Unknown"
 
 

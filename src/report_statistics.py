@@ -66,7 +66,9 @@ def build_findings(
         if categories.empty:
             continue
         rate_leader = categories.iloc[0]
-        count_leader = categories.loc[categories["suspicious_count"].idxmax()]
+        count_leader = categories.sort_values(
+            "suspicious_count", ascending=False, kind="stable"
+        ).iloc[0]
         findings.append(
             f"In {source.dataset_source}, {rate_leader.transaction_category} had the "
             f"highest {source.label_type} label rate ({rate_leader.suspicious_rate:.4f}%). "
