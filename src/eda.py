@@ -11,17 +11,18 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.ticker import StrMethodFormatter
 import pandas as pd
 import seaborn as sns
-
+from matplotlib.ticker import StrMethodFormatter
 
 from src.data_loading import load_combined_transactions
 from src.paths import (
     CLEAN_DATA_FILE,
-    EDA_OUTPUT_DIR as OUTPUT_DIR,
     IBM_ACCOUNTS_FILE,
     IBM_PATTERNS_FILE,
+)
+from src.paths import (
+    EDA_OUTPUT_DIR as OUTPUT_DIR,
 )
 
 

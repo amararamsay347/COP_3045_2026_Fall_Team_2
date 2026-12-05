@@ -2,13 +2,15 @@
 
 from datetime import date
 
-# Import pandas to read and analyze the combined transaction dataset.
-import pandas as pd
-
 # Import Matplotlib and Seaborn to create the report visualizations.
 import matplotlib
 
+# Import pandas to read and analyze the combined transaction dataset.
+import pandas as pd
+
 matplotlib.use("Agg")
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -24,8 +26,6 @@ from src.report_statistics import (
     summarize_categories,
     summarize_sources,
 )
-
-from pathlib import Path
 
 
 class TransactionReport:
