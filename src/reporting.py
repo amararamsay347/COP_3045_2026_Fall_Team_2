@@ -2,18 +2,21 @@
 
 from datetime import date
 
-# Import pandas to read and analyze the combined transaction dataset.
-import pandas as pd
-
 # Import Matplotlib and Seaborn to create the report visualizations.
 import matplotlib
 
+# Import pandas to read and analyze the combined transaction dataset.
+import pandas as pd
+
 matplotlib.use("Agg")
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import seaborn as sns
 
 # Import FPDF to automatically build the PDF report.
 from fpdf import FPDF
+from fpdf.enums import XPos, YPos
 
 from src.data_loading import load_combined_transactions
 from src.paths import CLEAN_DATA_FILE, REPORT_FILE
@@ -24,8 +27,6 @@ from src.report_statistics import (
     summarize_categories,
     summarize_sources,
 )
-
-from pathlib import Path
 
 
 class TransactionReport:
@@ -175,7 +176,8 @@ class TransactionReport:
             0,
             10,
             "1. Dataset Summary",
-            ln=True,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
         )
 
         # Switch to normal text.
@@ -190,14 +192,16 @@ class TransactionReport:
             0,
             8,
             "Total observations: " + f"{num_rows:,}",
-            ln=True,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
         )
 
         pdf.cell(
             0,
             8,
             "Total variables: " + str(num_columns) + " (union of both datasets' columns)",
-            ln=True,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
         )
 
         pdf.ln(5)
@@ -237,7 +241,8 @@ class TransactionReport:
             0,
             10,
             "2. Summary Statistics",
-            ln=True,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
         )
 
         # Explain how currencies were handled.
@@ -316,7 +321,8 @@ class TransactionReport:
             8,
             "Maximum",
             border=1,
-            ln=True,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
         )
 
 
@@ -380,7 +386,8 @@ class TransactionReport:
                 8,
                 f"{row.maximum:,.2f}",
                 border=1,
-                ln=True,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
             )
 
 
@@ -394,7 +401,8 @@ class TransactionReport:
             0,
             8,
             "Spread and quartiles:",
-            ln=True,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
         )
 
         pdf.set_font(
@@ -454,7 +462,8 @@ class TransactionReport:
             0,
             8,
             "Category highlights by dataset",
-            ln=True,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
         )
 
         pdf.set_font(
@@ -489,7 +498,7 @@ class TransactionReport:
             8,
         )
         for row in highlight_categories(category_summary).itertuples(index=False):
-            pdf.cell(82, 8, row.display_category, border=1)
+            pdf.cell(82, 8, str(row.display_category), border=1)
             pdf.cell(35, 8, f"{row.transaction_count:,}", border=1)
             pdf.cell(35, 8, f"{row.suspicious_count:,}", border=1)
             pdf.cell(35, 8, f"{row.suspicious_rate:.4f}%", border=1)
@@ -515,7 +524,8 @@ class TransactionReport:
             0,
             10,
             "3. Visualizations",
-            ln=True,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
         )
 
         pdf.set_font(
@@ -528,7 +538,8 @@ class TransactionReport:
             0,
             8,
             "Suspicious Transaction Rate by Dataset",
-            ln=True,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
         )
 
         # Insert the first graph.
@@ -559,7 +570,8 @@ class TransactionReport:
             0,
             8,
             "Suspicious Transaction Rate by Category",
-            ln=True,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
         )
 
         # Insert the category graph.
@@ -590,7 +602,8 @@ class TransactionReport:
             0,
             8,
             "Median Transaction Amount by Suspicious Status",
-            ln=True,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
         )
 
         # Insert the median amount graph.
@@ -622,7 +635,8 @@ class TransactionReport:
             0,
             10,
             "4. Key Analytical Findings",
-            ln=True,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
         )
 
         pdf.set_font(

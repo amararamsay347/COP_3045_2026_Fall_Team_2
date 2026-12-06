@@ -1,6 +1,6 @@
-from pathlib import Path
 import sys
 from collections.abc import Callable
+from pathlib import Path
 
 # Allow the project package to be imported when this script is run directly.
 if __package__ in (None, ""):
