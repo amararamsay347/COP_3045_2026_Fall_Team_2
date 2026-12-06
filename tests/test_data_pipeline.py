@@ -10,7 +10,6 @@ import pytest
 from src.data_loading import find_dataset
 from src.data_processing import clean_ibm, clean_paysim
 
-
 PAYSIM_ROW = {
     "step": 23,
     "type": " transfer ",
