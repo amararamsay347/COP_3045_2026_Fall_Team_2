@@ -76,6 +76,7 @@ From the project root, with the `cop3045` Conda environment activated, run:
 
 ```bash
 pytest
+```
 
 ## Cleaning preparation
 
